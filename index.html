@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ProBiomic · Probióticos Personalizados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold2:#E8D5A3;--gold3:#FFF8E0;--gold4:#8B6914;--gold5:#5C430A;
+  --ink:#0F0B06;--ink2:#1C1409;--ink3:#2A1E0E;--ink4:#3D2E18;
+  --sand:#FAF7F0;--sand2:#F2EDE2;--sand3:#E8E0D0;--sand4:#D4C9B0;
+  --text:#1C1409;--text2:#5C4A2A;--text3:#8C7A5A;
+  --serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;
+  --r1:6px;--r2:12px;--r3:18px;--r4:26px
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--sand);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;opacity:0;transition:opacity .5s}
+body.show{opacity:1}
+
+/* LOADER */
+#ld{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .7s,visibility .7s}
+#ld.hide{opacity:0;visibility:hidden}
+.ld-logo{font-family:var(--serif);font-size:2rem;font-weight:300;letter-spacing:5px;color:var(--gold2);animation:pulse 2s ease-in-out infinite}
+.ld-bar{width:80px;height:1px;background:rgba(201,168,76,.15);overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--gold4),var(--gold2));animation:fill 1.6s ease forwards}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes fill{from{width:0;transform:translateX(-100%)}to{width:100%;transform:translateX(0)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(15,11,6,.94);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,.1)}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:300;letter-spacing:3px;color:var(--gold2);text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-logo span{color:rgba(255,255,255,.35);font-style:italic}
+.nav-pip{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:blink 2.5s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.nav-btn{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);background:var(--gold);border:none;border-radius:var(--r1);padding:9px 15px;cursor:pointer;font-family:var(--sans);text-decoration:none;transition:background .2s}
+.nav-btn:hover{background:var(--gold2)}
+
+/* HERO */
+.hero{min-height:100svh;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px 52px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 20%,rgba(201,168,76,.07) 0%,transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(60,90,40,.05) 0%,transparent 50%)}
+
+/* orbit */
+.mol{width:140px;height:140px;position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto 36px;animation:fadein .8s .3s ease both}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,.12);animation:spin linear infinite}
+.ring::after{content:'';position:absolute;width:5px;height:5px;background:var(--gold);border-radius:50%;top:-2.5px;left:50%;transform:translateX(-50%)}
+.r1{width:140px;height:140px;animation-duration:22s}
+.r2{width:96px;height:96px;animation-duration:15s;animation-direction:reverse;border-color:rgba(201,168,76,.08)}
+.r3{width:54px;height:54px;animation-duration:9s;border-color:rgba(201,168,76,.16)}
+.r3::after{width:4px;height:4px;background:var(--gold2);top:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mol-core{width:44px;height:44px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+.hero-tag{display:inline-flex;align-items:center;gap:7px;font-size:9px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:rgba(201,168,76,.7);background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);border-radius:20px;padding:6px 14px;margin-bottom:22px;animation:fadein .6s .5s ease both}
+.hero-tag-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);animation:blink 2s ease-in-out infinite}
+
+h1{font-family:var(--serif);font-size:clamp(3rem,10vw,4.4rem);font-weight:300;line-height:1.02;color:rgba(255,255,255,.9);margin-bottom:18px;animation:fadein .6s .65s ease both}
+h1 em{font-style:italic;color:var(--gold2);display:block}
+
+.hero-sub{font-size:14px;font-weight:300;color:rgba(255,255,255,.34);line-height:1.85;max-width:300px;margin:0 auto 34px;animation:fadein .6s .8s ease both}
+
+.hero-btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:290px;margin:0 auto;animation:fadein .6s .95s ease both}
+.btn-gold{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold4),var(--gold) 55%,var(--gold2));color:var(--ink);border:none;border-radius:var(--r2);padding:16px;font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;font-family:var(--sans);text-decoration:none;box-shadow:0 6px 24px rgba(139,105,20,.32);transition:all .22s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(139,105,20,.42)}
+.btn-ghost{display:flex;align-items:center;justify-content:center;background:transparent;color:rgba(255,255,255,.48);border:1px solid rgba(201,168,76,.25);border-radius:var(--r2);padding:14px;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:var(--sans);text-decoration:none;transition:all .22s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+
+.hero-stats{display:flex;justify-content:center;gap:30px;margin-top:40px;padding-top:26px;border-top:1px solid rgba(201,168,76,.09);width:100%;max-width:290px;animation:fadein .6s 1.1s ease both}
+.stat-n{display:block;font-family:var(--serif);font-size:1.65rem;font-weight:400;color:var(--gold2);line-height:1}
+.stat-l{display:block;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);margin-top:5px}
+
+@keyframes fadein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* TICKER */
+.ticker{background:var(--ink2);overflow:hidden;padding:13px 0;position:relative}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:44px;z-index:1}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--ink2),transparent)}
+.ticker::after{right:0;background:linear-gradient(270deg,var(--ink2),transparent)}
+.ticker-track{display:flex;gap:28px;width:max-content;animation:ticker 22s linear infinite}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.ticker-item{display:flex;align-items:center;gap:8px;font-size:9.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.2);white-space:nowrap;flex-shrink:0}
+.ticker-dot{width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.45}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.2),transparent)}
+
+/* SECTIONS */
+.sec{padding:52px 20px}
+.inner{max-width:440px;margin:0 auto}
+
+.eyebrow{font-size:9px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold4);display:block;margin-bottom:8px}
+.eyebrow-lt{color:rgba(201,168,76,.6)}
+h2{font-family:var(--serif);font-size:clamp(1.9rem,6vw,2.6rem);font-weight:300;line-height:1.12;color:var(--text);margin-bottom:12px}
+h2 em{font-style:italic;color:var(--gold4)}
+h2.lt{color:rgba(255,255,255,.9)}
+h2.lt em{color:var(--gold2)}
+.lead{font-size:14px;font-weight:300;color:var(--text2);line-height:1.85}
+.lead.lt{color:rgba(255,255,255,.36)}
+
+/* FEATURE CARDS */
+.sec-sand{background:var(--sand)}
+.sec-sand2{background:var(--sand2)}
+.sec-dark{background:var(--ink)}
+.sec-dark2{background:var(--ink2)}
+
+.feat-list{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.feat{background:#fff;border:1px solid var(--sand3);border-radius:var(--r3);padding:18px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s,transform .2s}
+.feat:hover{border-color:rgba(201,168,76,.28);transform:translateX(3px)}
+.feat-ico{width:42px;height:42px;flex-shrink:0;background:linear-gradient(135deg,var(--gold3),#FFF0C8);border:1px solid rgba(201,168,76,.28);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.feat-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px}
+.feat-desc{font-size:12.5px;font-weight:300;color:var(--text2);line-height:1.65}
+
+/* CLOUD */
+.cloud{background:var(--ink2);border-radius:var(--r4);padding:22px;border:1px solid rgba(201,168,76,.1);margin-top:22px}
+.cloud-ey{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,168,76,.5);margin-bottom:7px}
+.cloud-h{font-family:var(--serif);font-size:1.1rem;font-weight:300;color:rgba(255,255,255,.78);line-height:1.4;margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:9.5px;color:rgba(201,168,76,.58);background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.13);border-radius:20px;padding:3px 10px}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.step{background:#fff;border:1px solid var(--sand3);border-radius:var(--r3);padding:18px;display:flex;gap:14px;transition:border-color .2s}
+.step:hover{border-color:rgba(201,168,76,.25)}
+.step-n{font-family:var(--serif);font-size:1.6rem;font-weight:300;color:rgba(201,168,76,.3);flex-shrink:0;line-height:1;width:28px}
+.step-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.step-desc{font-size:12.5px;font-weight:300;color:var(--text2);line-height:1.65}
+
+/* SCI CARDS */
+.sci-list{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.sci{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.1);border-radius:var(--r3);padding:18px;display:flex;gap:14px}
+.sci-n{font-family:var(--serif);font-size:1.2rem;font-weight:300;color:rgba(201,168,76,.38);flex-shrink:0;line-height:1;width:26px}
+.sci-title{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.72);margin-bottom:3px}
+.sci-desc{font-size:12px;font-weight:300;color:rgba(255,255,255,.3);line-height:1.65}
+
+/* TESTIMONIALS */
+.test-list{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.test{background:#fff;border:1px solid var(--sand3);border-radius:var(--r3);padding:20px;position:relative;overflow:hidden}
+.test::before{content:'"';position:absolute;top:6px;right:14px;font-family:var(--serif);font-size:4rem;font-weight:300;color:rgba(201,168,76,.1);line-height:1}
+.test-stars{color:var(--gold);font-size:12px;letter-spacing:1px;margin-bottom:10px}
+.test-text{font-size:13.5px;font-weight:300;color:var(--text2);line-height:1.8;font-style:italic;margin-bottom:14px}
+.test-name{font-size:12px;font-weight:500;color:var(--text)}
+.test-role{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* GUARANTEE */
+.guar-box{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.15);border-radius:var(--r4);padding:30px 22px;text-align:center}
+.guar-ico{width:58px;height:58px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.guar-title{font-family:var(--serif);font-size:1.45rem;font-weight:300;color:rgba(255,255,255,.88);margin-bottom:10px}
+.guar-text{font-size:13px;font-weight:300;color:rgba(255,255,255,.34);line-height:1.8;margin-bottom:18px}
+.guar-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.gtag{font-size:9.5px;color:rgba(201,168,76,.58);background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.12);border-radius:20px;padding:3px 11px}
+
+/* CTA BAND */
+.cta-band{text-align:center}
+.cta-band .btn-gold{max-width:290px;margin:18px auto 0}
+
+/* FOOTER */
+footer{background:var(--ink);padding:22px 20px 18px;border-top:1px solid rgba(201,168,76,.07)}
+.footer-logo{font-family:var(--serif);font-size:1.1rem;font-weight:300;letter-spacing:3px;color:var(--gold2);margin-bottom:4px}
+.footer-logo i{color:rgba(255,255,255,.25);font-style:italic}
+.footer-co{font-size:10px;color:rgba(255,255,255,.18);line-height:1.55;margin-bottom:13px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:4px 9px;margin-bottom:13px}
+.footer-nav a{font-size:10.5px;color:rgba(255,255,255,.28);text-decoration:none;transition:color .2s}
+.footer-nav a:hover{color:var(--gold2)}
+.footer-nav span{color:rgba(255,255,255,.1);font-size:10px}
+.footer-copy{font-size:9.5px;color:rgba(255,255,255,.12);line-height:1.6;padding-top:11px;border-top:1px solid rgba(201,168,76,.06)}
+
+/* SCROLL ANIM */
+[data-s]{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+[data-s].vis{opacity:1;transform:none}
+[data-s][data-d="1"].vis{transition-delay:.08s}
+[data-s][data-d="2"].vis{transition-delay:.16s}
+[data-s][data-d="3"].vis{transition-delay:.24s}
+[data-s][data-d="4"].vis{transition-delay:.32s}
+[data-s][data-d="5"].vis{transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<div id="ld">
+  <div class="ld-logo">Pro<span style="color:rgba(255,255,255,.3);font-style:italic">Biomic</span></div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-pip"></span>Pro<span>Biomic</span>
+  </a>
+  <a href="questionario.html" class="nav-btn">Análise grátis</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="mol">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <div class="mol-core">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <ellipse cx="11" cy="11" rx="7" ry="4" fill="rgba(201,168,76,.22)" transform="rotate(-30 11 11)"/>
+        <ellipse cx="11" cy="11" rx="7" ry="4" fill="rgba(201,168,76,.32)" transform="rotate(30 11 11)"/>
+        <ellipse cx="11" cy="11" rx="3.5" ry="2.5" fill="rgba(201,168,76,.6)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-tag">
+    <span class="hero-tag-dot"></span>Probióticos de Precisão
+  </div>
+
+  <h1>A microbiota que<br><em>transforma</em><br><span style="font-weight:500">sua saúde</span></h1>
+
+  <p class="hero-sub">Fórmulas personalizadas com as cepas exatas para o seu perfil. Ciência aplicada ao seu corpo.</p>
+
+  <div class="hero-btns">
+    <a href="questionario.html" class="btn-gold">Descobrir minha fórmula →</a>
+    <a href="#sobre" class="btn-ghost">Saiba mais</a>
+  </div>
+
+  <div class="hero-stats">
+    <div><span class="stat-n">30+</span><span class="stat-l">Cepas</span></div>
+    <div><span class="stat-n">40+</span><span class="stat-l">Condições</span></div>
+    <div><span class="stat-n">98%</span><span class="stat-l">Satisfação</span></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span>30+ Cepas Certificadas</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fórmula Personalizada</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Guia de Horários Incluso</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Garantia de 30 Dias</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>GMP Certificado</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Frete Grátis</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>30+ Cepas Certificadas</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fórmula Personalizada</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Guia de Horários Incluso</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Garantia de 30 Dias</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>GMP Certificado</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Frete Grátis</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SOBRE -->
+<section class="sec sec-sand" id="sobre">
+  <div class="inner">
+    <span class="eyebrow" data-s>✦ Nossa abordagem</span>
+    <h2 data-s data-d="1">Cada pessoa tem uma microbiota <em>única</em></h2>
+    <p class="lead" data-s data-d="2">Probióticos genéricos ignoram as diferenças individuais. A ProBiomic seleciona as cepas certas para o <em>seu</em> perfil específico.</p>
+
+    <div class="feat-list">
+      <div class="feat" data-s data-d="2">
+        <div class="feat-ico">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="5.5" stroke="#8B6914" stroke-width="1.1"/><circle cx="9" cy="9" r="2.5" fill="#8B6914" opacity=".4"/><path d="M9 3V5M9 13V15M3 9H5M13 9H15" stroke="#8B6914" stroke-width="1" stroke-linecap="round"/></svg>
+        </div>
+        <div><div class="feat-title">Seleção Científica de Cepas</div><div class="feat-desc">Cada linhagem tem metabolismo próprio. Selecionamos exatamente as indicadas pela literatura para seus sintomas.</div></div>
+      </div>
+      <div class="feat" data-s data-d="3">
+        <div class="feat-ico">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="7" width="14" height="8" rx="3" stroke="#8B6914" stroke-width="1.1"/><rect x="2" y="7" width="7" height="8" rx="3" fill="#8B6914" opacity=".2"/><circle cx="9" cy="7" r="1.5" fill="#8B6914"/><path d="M9 3.5V6.5" stroke="#8B6914" stroke-width="1" stroke-linecap="round"/></svg>
+        </div>
+        <div><div class="feat-title">Dosagem Calculada pelo Peso</div><div class="feat-desc">A dosagem total é calibrada com base no seu peso e intensidade dos sintomas — nunca genérica.</div></div>
+      </div>
+      <div class="feat" data-s data-d="4">
+        <div class="feat-ico">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C6 4 3 7 3 11C3 14 5.7 16 9 16C12.3 16 15 14 15 11C15 7 12 4 9 2Z" stroke="#8B6914" stroke-width="1.1"/><path d="M9 7V11M7 9L9 11L11 9" stroke="#8B6914" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div><div class="feat-title">Sem Interações Adversas</div><div class="feat-desc">Combinar cepas é seguro e potencializa os efeitos. Comprovado pela literatura científica.</div></div>
+      </div>
+      <div class="feat" data-s data-d="5">
+        <div class="feat-ico">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1.5L11 6.5H16.5L12 9.5L14 14.5L9 11.5L4 14.5L6 9.5L1.5 6.5H7L9 1.5Z" stroke="#8B6914" stroke-width="1.1" stroke-linejoin="round"/></svg>
+        </div>
+        <div><div class="feat-title">Guia de Horários Personalizado</div><div class="feat-desc">Todo pedido inclui um guia com os melhores horários para maximizar seus resultados a longo prazo.</div></div>
+      </div>
+    </div>
+
+    <div class="cloud" data-s>
+      <div class="cloud-ey">Cepas disponíveis</div>
+      <div class="cloud-h">Mais de 30 linhagens com comprovação clínica</div>
+      <div class="pills">
+        <span class="pill">L. acidophilus NCFM</span><span class="pill">B. longum Bl-05</span><span class="pill">L. rhamnosus LGG</span><span class="pill">B. infantis Bi-26</span><span class="pill">L. reuteri 1E1</span><span class="pill">S. boulardii 1079</span><span class="pill">B. lactis HN019</span><span class="pill">L. gasseri LG36</span><span class="pill">L. casei UBLC-42</span><span class="pill">B. bifidum Bb-06</span><span class="pill">L. plantarum 33152</span><span class="pill">B. breve Br-03</span><span class="pill">St. thermophilus St-21</span><span class="pill">L. salivarius LS03</span><span class="pill">L. paracasei LPC-37</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMO FUNCIONA -->
+<section class="sec sec-sand2" id="como">
+  <div class="inner">
+    <span class="eyebrow" data-s>✦ Como funciona</span>
+    <h2 data-s data-d="1">Da análise à sua <em>fórmula ideal</em></h2>
+    <p class="lead" data-s data-d="2">Em menos de 3 minutos, suas cepas são selecionadas e a dosagem calculada.</p>
+    <div class="steps">
+      <div class="step" data-s data-d="2"><div class="step-n">01</div><div><div class="step-title">Seu perfil</div><div class="step-desc">Informe idade e peso para calibrar diversidade e dosagem com precisão.</div></div></div>
+      <div class="step" data-s data-d="3"><div class="step-n">02</div><div><div class="step-title">Mapeamento de sintomas</div><div class="step-desc">Digestivos, imunológicos, metabólicos e de bem-estar. Cada sintoma direciona cepas específicas.</div></div></div>
+      <div class="step" data-s data-d="4"><div class="step-n">03</div><div><div class="step-title">Análise inteligente</div><div class="step-desc">Nosso sistema cruza seu perfil com a tabela clínica de cepas e seleciona as melhores combinações.</div></div></div>
+      <div class="step" data-s data-d="5"><div class="step-n">04</div><div><div class="step-title">Fórmula + Guia de Uso</div><div class="step-desc">Suas cepas ideais com guia de horários otimizados para ampliar os resultados no longo prazo.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CIÊNCIA -->
+<section class="sec sec-dark">
+  <div class="inner">
+    <span class="eyebrow eyebrow-lt" data-s>✦ Ciência por trás</span>
+    <h2 class="lt" data-s data-d="1">Respaldado pela <em>evidência</em></h2>
+    <p class="lead lt" data-s data-d="2">Cada cepa é escolhida com base em estudos revisados por pares — não por tendências.</p>
+    <div class="sci-list">
+      <div class="sci" data-s data-d="2"><div class="sci-n">01</div><div><div class="sci-title">Literatura Clínica Peer-reviewed</div><div class="sci-desc">Combinações baseadas em revisões sistemáticas e ensaios publicados em periódicos indexados.</div></div></div>
+      <div class="sci" data-s data-d="3"><div class="sci-n">02</div><div><div class="sci-title">Cepas Específicas (Strains)</div><div class="sci-desc">Não usamos espécies genéricas. Cada cepa tem código certificado e estudos clínicos próprios.</div></div></div>
+      <div class="sci" data-s data-d="4"><div class="sci-n">03</div><div><div class="sci-title">Qualidade GMP Certificada</div><div class="sci-desc">Fabricado em instalações GMP com rastreabilidade completa de cada lote produzido.</div></div></div>
+      <div class="sci" data-s data-d="5"><div class="sci-n">04</div><div><div class="sci-title">Viabilidade até o Vencimento</div><div class="sci-desc">Cepas testadas e garantidas na data de validade — não apenas na saída da fábrica.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DEPOIMENTOS -->
+<section class="sec sec-sand" id="depo">
+  <div class="inner">
+    <span class="eyebrow" data-s>✦ Resultados reais</span>
+    <h2 data-s data-d="1">O que nossos clientes <em>dizem</em></h2>
+    <div class="test-list">
+      <div class="test" data-s data-d="2"><div class="test-stars">★★★★★</div><div class="test-text">Em 3 semanas meu intestino regulou completamente. Nunca imaginei que a diferença seria tão rápida e notável.</div><div class="test-name">Ana Paula M.</div><div class="test-role">São Paulo, SP</div></div>
+      <div class="test" data-s data-d="3"><div class="test-stars">★★★★★</div><div class="test-text">Prescrevo para meus pacientes há 6 meses. A precisão na escolha das cepas faz toda a diferença nos resultados clínicos.</div><div class="test-name">Dr. Ricardo S.</div><div class="test-role">Nutricionista Clínico, RJ</div></div>
+      <div class="test" data-s data-d="4"><div class="test-stars">★★★★★</div><div class="test-text">O guia de horários que vem com o produto foi um diferencial enorme. Os resultados vieram muito mais rápido do que o esperado.</div><div class="test-name">Fernanda C.</div><div class="test-role">Belo Horizonte, MG</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GARANTIA -->
+<section class="sec sec-dark2">
+  <div class="inner">
+    <span class="eyebrow eyebrow-lt" data-s>✦ Nossa promessa</span>
+    <h2 class="lt" data-s data-d="1">Sua satisfação é nossa <em>garantia</em></h2>
+    <div class="guar-box" data-s data-d="2">
+      <div class="guar-ico">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 2.5L4 6V13C4 18.5 7.8 23.5 13 25C18.2 23.5 22 18.5 22 13V6L13 2.5Z" stroke="#C9A84C" stroke-width="1.2"/><path d="M9 13L11.5 15.5L17.5 9.5" stroke="#C9A84C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="guar-title">30 dias de garantia total</div>
+      <p class="guar-text">Se não sentir resultados, devolvemos 100% do valor. Sem burocracia, sem perguntas.</p>
+      <div class="guar-tags">
+        <span class="gtag">Vegano</span><span class="gtag">Sem glúten</span><span class="gtag">Sem lactose</span><span class="gtag">GMP</span><span class="gtag">Frete grátis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="sec cta-band sec-sand2">
+  <div class="inner" style="text-align:center">
+    <span class="eyebrow" data-s>✦ Análise gratuita</span>
+    <h2 data-s data-d="1">Pronto para sua fórmula <em>ideal</em>?</h2>
+    <p class="lead" data-s data-d="2" style="max-width:270px;margin:0 auto">Responda 5 perguntas e receba sua sugestão personalizada agora.</p>
+    <div data-s data-d="3"><a href="questionario.html" class="btn-gold" style="max-width:290px;margin:18px auto 0;display:flex">Iniciar análise gratuita →</a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Pro<i>Biomic</i></div>
+  <div class="footer-co">ProBiomic é uma empresa do grupo Hokion · CNPJ 20.392.023/0302-23</div>
+  <div class="footer-nav">
+    <a href="index.html">Início</a><span>·</span>
+    <a href="questionario.html">Questionário</a><span>·</span>
+    <a href="duvidas.html">Dúvidas</a><span>·</span>
+    <a href="privacidade.html">Privacidade</a><span>·</span>
+    <a href="termos.html">Termos</a><span>·</span>
+    <a href="lgpd.html">LGPD</a>
+  </div>
+  <div class="footer-copy">© 2026 ProBiomic · Todos os direitos reservados. As sugestões desta plataforma têm caráter informativo e não substituem avaliação médica ou nutricional profissional.</div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: .12 });
+document.querySelectorAll('[data-s]').forEach(el => io.observe(el));
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('ld').classList.add('hide');
+    document.body.classList.add('show');
+  }, 1600);
+});
+</script>
+</body>
+</html>

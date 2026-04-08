@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ProBiomic · Análise Personalizada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold2:#E8D5A3;--gold3:#FFF8E0;--gold4:#8B6914;
+  --ink:#0F0B06;--ink2:#1C1409;--ink3:#2A1E0E;
+  --sand:#FAF7F0;--sand2:#F2EDE2;--sand3:#E8E0D0;--sand4:#D4C9B0;
+  --text:#1C1409;--text2:#5C4A2A;--text3:#8C7A5A;
+  --serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;
+  --r1:6px;--r2:12px;--r3:18px;--r4:26px
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);min-height:100svh;-webkit-font-smoothing:antialiased;opacity:0;transition:opacity .4s}
+body.show{opacity:1}
+
+.bg1{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.055) 0%,transparent 70%);top:-110px;right:-90px;pointer-events:none;z-index:0}
+.bg2{position:fixed;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(46,125,69,.04) 0%,transparent 70%);bottom:-80px;left:-70px;pointer-events:none;z-index:0}
+
+/* LOADER */
+#ld{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .7s,visibility .7s}
+#ld.hide{opacity:0;visibility:hidden}
+.ld-logo{font-family:var(--serif);font-size:2rem;font-weight:300;letter-spacing:5px;color:var(--gold2);animation:pulse 2s ease-in-out infinite}
+.ld-bar{width:80px;height:1px;background:rgba(201,168,76,.15);overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--gold4),var(--gold2));animation:fill 1.5s ease forwards}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(15,11,6,.94);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,.1)}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:300;letter-spacing:3px;color:var(--gold2);text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-logo span{color:rgba(255,255,255,.3);font-style:italic}
+.nav-pip{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:blink 2.5s ease-in-out infinite;flex-shrink:0}
+.nav-ghost{font-size:11px;color:rgba(255,255,255,.3);text-decoration:none;letter-spacing:.5px;transition:color .2s}
+.nav-ghost:hover{color:var(--gold2)}
+
+/* PAGE */
+.page{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:82px 20px 48px;position:relative;z-index:1}
+
+/* INTRO */
+.intro{width:100%;max-width:400px;text-align:center;animation:slideup .6s .3s ease both}
+@keyframes slideup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.intro-orb{width:70px;height:70px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.16);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;animation:glow 2.5s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.18)}50%{box-shadow:0 0 0 14px rgba(201,168,76,0)}}
+
+.intro-tag{font-size:9px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.65);margin-bottom:12px}
+.intro-h{font-family:var(--serif);font-size:clamp(2.1rem,7vw,2.8rem);font-weight:300;color:rgba(255,255,255,.9);line-height:1.1;margin-bottom:14px}
+.intro-h em{font-style:italic;color:var(--gold2);display:block}
+.intro-sub{font-size:13.5px;font-weight:300;color:rgba(255,255,255,.34);line-height:1.85;max-width:290px;margin:0 auto 22px}
+.intro-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:26px}
+.chip{font-size:9.5px;color:rgba(255,255,255,.36);background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.11);border-radius:20px;padding:4px 12px}
+.btn-start{width:100%;max-width:270px;display:block;margin:0 auto;background:linear-gradient(135deg,var(--gold4),var(--gold) 55%,var(--gold2));color:var(--ink);border:none;border-radius:var(--r2);padding:16px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:var(--sans);box-shadow:0 6px 24px rgba(139,105,20,.35);transition:all .25s}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(139,105,20,.45)}
+.intro-fine{font-size:10px;color:rgba(255,255,255,.14);margin-top:12px;font-style:italic}
+
+/* QUIZ CARD */
+.qcard{width:100%;max-width:400px;background:linear-gradient(155deg,var(--sand) 0%,var(--sand2) 55%,var(--sand3) 100%);border-radius:var(--r4);border:1px solid rgba(201,168,76,.25);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;display:none}
+.qcard.show{display:block;animation:slideup .4s ease both}
+
+.qhead{background:linear-gradient(135deg,var(--ink) 0%,var(--ink3) 50%,var(--ink) 100%);padding:20px 22px 16px;position:relative;overflow:hidden}
+.qhead::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(201,168,76,.09) 0%,transparent 55%)}
+.qh-brand{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.58);margin-bottom:4px;position:relative}
+.qh-title{font-family:var(--serif);font-size:1.2rem;font-weight:300;color:rgba(255,255,255,.9);position:relative}
+.qh-title em{font-style:italic;color:var(--gold2)}
+.qh-sub{font-size:11px;font-weight:300;color:rgba(255,255,255,.28);margin-top:3px;position:relative}
+.qhead-line{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.28),transparent);margin:0 22px}
+
+.qbody{padding:20px}
+
+/* PROGRESS */
+.qprog{margin-bottom:20px}
+.pdots{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.pdot{width:5px;height:5px;border-radius:50%;background:var(--sand3);transition:all .3s}
+.pdot.done{background:rgba(201,168,76,.4)}
+.pdot.act{background:var(--gold);transform:scale(1.6)}
+.plbl{font-size:9.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold4);margin-left:5px}
+.ptrack{height:2px;background:var(--sand3);border-radius:2px}
+.pbar{height:100%;background:linear-gradient(90deg,var(--gold4),var(--gold));border-radius:2px;transition:width .45s cubic-bezier(.4,0,.2,1)}
+
+/* STEPS */
+.qstep{display:none}
+.qstep.on{display:block;animation:stepin .3s ease both}
+@keyframes stepin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.qeye{font-size:8.5px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold4);margin-bottom:4px}
+.qttl{font-family:var(--serif);font-size:1.25rem;font-weight:400;color:var(--text);line-height:1.3;margin-bottom:16px}
+.qhint{font-size:11px;color:var(--text3);font-style:italic;margin-bottom:12px}
+
+/* INPUT */
+.ifield{margin-bottom:16px}
+.ilbl{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:6px}
+.iinput{width:100%;background:#fff;border:1.5px solid var(--sand3);border-radius:var(--r2);padding:14px 15px;font-size:17px;font-weight:300;color:var(--text);font-family:var(--sans);outline:none;transition:all .2s;-webkit-appearance:none}
+.iinput:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,168,76,.08)}
+.iinput::placeholder{color:var(--sand4)}
+.ihint{font-size:11px;color:var(--text3);margin-top:4px;font-style:italic}
+.ierr{font-size:11px;color:#C0392B;margin-top:4px;display:none}
+.ierr.on{display:block}
+
+/* OPTIONS */
+.qopts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.qopt{background:#fff;border:1.5px solid var(--sand3);border-radius:var(--r2);padding:12px 14px;cursor:pointer;text-align:left;display:flex;align-items:flex-start;gap:11px;font-family:var(--sans);width:100%;transition:all .18s}
+.qopt:hover{border-color:rgba(201,168,76,.3);background:#FFFEF8}
+.qopt.on{border-color:var(--gold);background:var(--gold3);box-shadow:0 0 0 1px rgba(201,168,76,.35)}
+.orad{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--sand3);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.qopt.on .orad{background:var(--gold);border-color:var(--gold)}
+.orad::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff;display:none}
+.qopt.on .orad::after{display:block}
+.omn{font-size:14px;font-weight:500;color:var(--text)}
+.oms{font-size:11.5px;color:var(--text3);margin-top:2px}
+
+/* CHECKBOXES */
+.qchks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px}
+.qchk{background:#fff;border:1.5px solid var(--sand3);border-radius:9px;padding:10px 11px;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:var(--sans);width:100%;transition:all .18s}
+.qchk:hover{border-color:rgba(201,168,76,.3);background:#FFFEF8}
+.qchk.on{border-color:var(--gold);background:var(--gold3);box-shadow:0 0 0 1px rgba(201,168,76,.3)}
+.cbox{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--sand3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.qchk.on .cbox{background:var(--gold);border-color:var(--gold)}
+.cbox::after{content:'✓';font-size:8.5px;color:#fff;display:none;font-weight:700}
+.qchk.on .cbox::after{display:block}
+.clbl{font-size:12px;color:var(--text);line-height:1.3}
+
+/* NAV ROW */
+.qnav{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.qbk{font-size:12px;color:var(--text3);background:none;border:none;cursor:pointer;font-family:var(--sans);padding:8px 0;transition:color .2s}
+.qbk:hover{color:var(--text2)}
+.qnxt{background:linear-gradient(135deg,var(--gold4),var(--gold));color:var(--ink);border:none;border-radius:8px;padding:11px 20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:var(--sans);transition:all .2s;box-shadow:0 2px 10px rgba(139,105,20,.28)}
+.qnxt:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(139,105,20,.38)}
+.qnxt:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* LOADING */
+.qload{display:none;padding:28px 14px;text-align:center}
+.qload.on{display:block;animation:stepin .4s ease both}
+.lorb{width:78px;height:78px;position:relative;margin:0 auto 18px}
+.lring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--gold);animation:spin .9s linear infinite}
+.lring2{position:absolute;inset:10px;border-radius:50%;border:1px solid transparent;border-top-color:rgba(201,168,76,.25);animation:spin 1.5s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lcore{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ltitle{font-family:var(--serif);font-size:1.3rem;font-weight:300;color:var(--text);margin-bottom:3px}
+.lsub{font-size:12px;color:var(--text3);font-style:italic;margin-bottom:18px}
+.lsteps{display:flex;flex-direction:column;gap:7px}
+.lstep{display:flex;align-items:center;gap:11px;padding:9px 12px;background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.09);border-radius:8px;opacity:.35;transition:all .4s}
+.lstep.act{opacity:1;background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.2)}
+.lstep.done{opacity:.6}
+.ldot{width:5px;height:5px;border-radius:50%;background:rgba(201,168,76,.22);flex-shrink:0;transition:all .4s}
+.lstep.act .ldot{background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.lstep.done .ldot{background:var(--gold2)}
+.ltxt{font-size:12.5px;color:var(--text2)}
+
+/* FOOTER */
+footer{position:relative;z-index:1;background:var(--ink);padding:20px;border-top:1px solid rgba(201,168,76,.07)}
+.footer-logo{font-family:var(--serif);font-size:1.1rem;font-weight:300;letter-spacing:3px;color:var(--gold2);margin-bottom:4px}
+.footer-logo i{color:rgba(255,255,255,.25);font-style:italic}
+.footer-co{font-size:10px;color:rgba(255,255,255,.18);line-height:1.55;margin-bottom:11px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:4px 9px;margin-bottom:11px}
+.footer-nav a{font-size:10.5px;color:rgba(255,255,255,.28);text-decoration:none;transition:color .2s}
+.footer-nav a:hover{color:var(--gold2)}
+.footer-nav span{color:rgba(255,255,255,.1);font-size:10px}
+.footer-copy{font-size:9.5px;color:rgba(255,255,255,.12);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bg1"></div><div class="bg2"></div>
+
+<div id="ld">
+  <div class="ld-logo">Pro<span style="color:rgba(255,255,255,.3);font-style:italic">Biomic</span></div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span class="nav-pip"></span>Pro<span>Biomic</span></a>
+  <a href="index.html" class="nav-ghost">← Início</a>
+</nav>
+
+<div class="page">
+
+  <!-- INTRO -->
+  <div class="intro" id="intro">
+    <div class="intro-orb">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <ellipse cx="14" cy="14" rx="8" ry="5" fill="rgba(201,168,76,.22)" transform="rotate(-30 14 14)"/>
+        <ellipse cx="14" cy="14" rx="8" ry="5" fill="rgba(201,168,76,.32)" transform="rotate(30 14 14)"/>
+        <ellipse cx="14" cy="14" rx="4" ry="3" fill="rgba(201,168,76,.6)"/>
+      </svg>
+    </div>
+    <div class="intro-tag">✦ Análise Gratuita · ProBiomic</div>
+    <h1 class="intro-h">Descubra sua fórmula<br>probiótica <em>ideal</em></h1>
+    <p class="intro-sub">5 perguntas. Resultado personalizado baseado em literatura clínica.</p>
+    <div class="intro-chips">
+      <span class="chip">Digestão</span><span class="chip">Imunidade</span><span class="chip">Alergias</span>
+      <span class="chip">Ansiedade</span><span class="chip">Pele</span><span class="chip">Metabolismo</span>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">Iniciar análise gratuita →</button>
+    <div class="intro-fine">Gratuito · Sem cadastro · Resultado imediato</div>
+  </div>
+
+  <!-- QUIZ CARD -->
+  <div class="qcard" id="qcard">
+    <div class="qhead">
+      <div class="qh-brand">ProBiomic · Análise Personalizada</div>
+      <div class="qh-title">Sua fórmula <em>sob medida</em></div>
+      <div class="qh-sub">Baseado na tabela clínica de cepas</div>
+    </div>
+    <div class="qhead-line"></div>
+    <div class="qbody">
+
+      <div class="qprog">
+        <div class="pdots" id="pdots"></div>
+        <div class="ptrack"><div class="pbar" id="pbar" style="width:0%"></div></div>
+      </div>
+
+      <!-- S1 Idade -->
+      <div class="qstep on" id="qs1">
+        <div class="qeye">Perfil · 1 de 5</div>
+        <div class="qttl">Qual é a sua idade?</div>
+        <div class="ifield">
+          <label class="ilbl" for="f-age">Sua idade em anos</label>
+          <input class="iinput" id="f-age" type="number" inputmode="numeric" placeholder="Ex: 34" oninput="chkAge()">
+          <div class="ihint">É necessário ter pelo menos 19 anos para participar.</div>
+          <div class="ierr" id="err-age">Você precisa ter ao menos 19 anos para continuar.</div>
+        </div>
+        <div class="qnav"><span></span><button class="qnxt" id="n1" disabled onclick="go(2)">Continuar →</button></div>
+      </div>
+
+      <!-- S2 Peso -->
+      <div class="qstep" id="qs2">
+        <div class="qeye">Perfil · 2 de 5</div>
+        <div class="qttl">Qual é o seu peso?</div>
+        <div class="ifield">
+          <label class="ilbl" for="f-wgt">Peso em kg</label>
+          <input class="iinput" id="f-wgt" type="number" inputmode="decimal" placeholder="Ex: 72" oninput="chkWgt()">
+          <div class="ihint">Usado para calcular a dosagem ideal da sua fórmula.</div>
+          <div class="ierr" id="err-wgt">Informe um peso válido entre 30 e 300 kg.</div>
+        </div>
+        <div class="qnav"><button class="qbk" onclick="go(1)">← Voltar</button><button class="qnxt" id="n2" disabled onclick="go(3)">Continuar →</button></div>
+      </div>
+
+      <!-- S3 Digestivo -->
+      <div class="qstep" id="qs3">
+        <div class="qeye">Sintomas · 3 de 5</div>
+        <div class="qttl">Você tem problemas digestivos?</div>
+        <div class="qhint">Pode selecionar mais de um</div>
+        <div class="qchks">
+          <button class="qchk" data-s="3" data-v="constipacao" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Intestino preso</div></button>
+          <button class="qchk" data-s="3" data-v="diarreia" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Diarreias</div></button>
+          <button class="qchk" data-s="3" data-v="sii" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Intestino irritável</div></button>
+          <button class="qchk" data-s="3" data-v="colite" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Colite</div></button>
+          <button class="qchk" data-s="3" data-v="inchaco" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Inchaço / gases</div></button>
+          <button class="qchk" data-s="3" data-v="lactose" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Lactose</div></button>
+          <button class="qchk" data-s="3" data-v="celiaca" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Doença celíaca</div></button>
+          <button class="qchk" data-s="3" data-v="hpylori" onclick="tog(this)"><div class="cbox"></div><div class="clbl">H. pylori</div></button>
+          <button class="qchk" data-s="3" data-v="nd" onclick="tog(this)" style="grid-column:span 2"><div class="cbox"></div><div class="clbl" style="font-style:italic">Nenhum destes</div></button>
+        </div>
+        <div class="qnav"><button class="qbk" onclick="go(2)">← Voltar</button><button class="qnxt" onclick="go(4)">Continuar →</button></div>
+      </div>
+
+      <!-- S4 Outros -->
+      <div class="qstep" id="qs4">
+        <div class="qeye">Sintomas · 4 de 5</div>
+        <div class="qttl">E outros sintomas?</div>
+        <div class="qhint">Pode selecionar mais de um</div>
+        <div class="qchks">
+          <button class="qchk" data-s="4" data-v="alergias" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Alergias</div></button>
+          <button class="qchk" data-s="4" data-v="imunidade" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Imunidade baixa</div></button>
+          <button class="qchk" data-s="4" data-v="ansiedade" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Ansiedade</div></button>
+          <button class="qchk" data-s="4" data-v="acne" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Acne / pele</div></button>
+          <button class="qchk" data-s="4" data-v="obesidade" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Peso corporal</div></button>
+          <button class="qchk" data-s="4" data-v="colesterol" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Colesterol</div></button>
+          <button class="qchk" data-s="4" data-v="diabetes" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Diabetes</div></button>
+          <button class="qchk" data-s="4" data-v="fadiga" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Fadiga</div></button>
+          <button class="qchk" data-s="4" data-v="vagino" onclick="tog(this)"><div class="cbox"></div><div class="clbl">Candidíase</div></button>
+          <button class="qchk" data-s="4" data-v="no" onclick="tog(this)" style="grid-column:span 2"><div class="cbox"></div><div class="clbl" style="font-style:italic">Nenhum destes</div></button>
+        </div>
+        <div class="qnav"><button class="qbk" onclick="go(3)">← Voltar</button><button class="qnxt" onclick="go(5)">Continuar →</button></div>
+      </div>
+
+      <!-- S5 Intensidade -->
+      <div class="qstep" id="qs5">
+        <div class="qeye">Intensidade · 5 de 5</div>
+        <div class="qttl">Qual a intensidade dos seus sintomas?</div>
+        <div class="qopts">
+          <button class="qopt" data-s="5" data-v="mild" onclick="pick(this)"><div class="orad"></div><div><div class="omn">🌱 Leve</div><div class="oms">Incômodos esporádicos, não atrapalham muito</div></div></button>
+          <button class="qopt" data-s="5" data-v="moderate" onclick="pick(this)"><div class="orad"></div><div><div class="omn">🌿 Moderada</div><div class="oms">Sintomas presentes com regularidade</div></div></button>
+          <button class="qopt" data-s="5" data-v="severe" onclick="pick(this)"><div class="orad"></div><div><div class="omn">🌳 Intensa</div><div class="oms">Afeta significativamente minha rotina</div></div></button>
+        </div>
+        <div class="qnav"><button class="qbk" onclick="go(4)">← Voltar</button><button class="qnxt" id="n5" disabled onclick="finalize()">Ver minha fórmula ✦</button></div>
+      </div>
+
+      <!-- LOADING -->
+      <div class="qload" id="qload">
+        <div class="lorb">
+          <div class="lring"></div><div class="lring2"></div>
+          <div class="lcore">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <ellipse cx="11" cy="11" rx="6" ry="3.5" fill="rgba(201,168,76,.25)" transform="rotate(-30 11 11)"/>
+              <ellipse cx="11" cy="11" rx="6" ry="3.5" fill="rgba(201,168,76,.38)" transform="rotate(30 11 11)"/>
+              <ellipse cx="11" cy="11" rx="3" ry="2" fill="rgba(201,168,76,.65)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="ltitle">Analisando seu perfil</div>
+        <div class="lsub">Aguarde um momento…</div>
+        <div class="lsteps">
+          <div class="lstep" id="ls1"><div class="ldot"></div><div class="ltxt">Compilando seus dados de saúde</div></div>
+          <div class="lstep" id="ls2"><div class="ldot"></div><div class="ltxt">Selecionando as melhores cepas</div></div>
+          <div class="lstep" id="ls3"><div class="ldot"></div><div class="ltxt">Calculando a dosagem recomendada</div></div>
+          <div class="lstep" id="ls4"><div class="ldot"></div><div class="ltxt">Preparando sua fórmula personalizada</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Pro<i>Biomic</i></div>
+  <div class="footer-co">ProBiomic é uma empresa do grupo Hokion · CNPJ 20.392.023/0302-23</div>
+  <div class="footer-nav">
+    <a href="index.html">Início</a><span>·</span><a href="duvidas.html">Dúvidas</a><span>·</span><a href="privacidade.html">Privacidade</a><span>·</span><a href="termos.html">Termos</a><span>·</span><a href="lgpd.html">LGPD</a>
+  </div>
+  <div class="footer-copy">© 2026 ProBiomic · Caráter informativo, não substitui avaliação profissional.</div>
+</footer>
+
+<script>
+const DB={
+  constipacao:[{n:'B. adolescentis BA02',f:'Constipação'},{n:'B. breve Br-03',f:'Constipação'},{n:'B. lactis B420',f:'Constipação'},{n:'B. longum Bl-05',f:'Constipação'},{n:'L. acidophilus NCFM',f:'Constipação'},{n:'St. thermophilus St-21',f:'Constipação'}],
+  diarreia:[{n:'B. bifidum Bb-06',f:'Diarreias'},{n:'B. lactis Bi-07',f:'Diarreias'},{n:'L. acidophilus NCFM',f:'Diarreias'},{n:'L. paracasei LPC-37',f:'Diarreias'},{n:'S. boulardii 1079',f:'Diarreias'}],
+  sii:[{n:'B. breve Br-03',f:'Intestino Irritável'},{n:'B. infantis Bi-26',f:'Intestino Irritável'},{n:'S. boulardii 1079',f:'Intestino Irritável'},{n:'L. rhamnosus LGG',f:'Intestino Irritável'}],
+  colite:[{n:'B. breve Bb-03',f:'Colite'},{n:'B. infantis Bi-26',f:'Colite'},{n:'B. lactis HN019',f:'Colite'},{n:'L. rhamnosus HN001',f:'Colite'},{n:'L. salivarius LS03',f:'Colite'}],
+  inchaco:[{n:'B. lactis Bi-07',f:'Inchaço'},{n:'L. reuteri 1E1',f:'Inflamações'},{n:'L. rhamnosus LGG',f:'Inflamações'},{n:'St. thermophilus St-21',f:'Inflamações'}],
+  lactose:[{n:'B. lactis Bi-07',f:'Intolerância à Lactose'},{n:'L. acidophilus NCFM',f:'Intolerância à Lactose'},{n:'St. thermophilus St-21',f:'Intolerância à Lactose'}],
+  celiaca:[{n:'B. breve Bb-03',f:'Doença Celíaca'},{n:'B. infantis Bi-26',f:'Doença Celíaca'},{n:'B. longum Bl-05',f:'Doença Celíaca'},{n:'L. acidophilus NCFM',f:'Doença Celíaca'}],
+  hpylori:[{n:'L. gasseri LG36',f:'H. pylori'},{n:'L. rhamnosus LGG',f:'H. pylori'},{n:'L. salivarius LS03',f:'H. pylori'},{n:'L. acidophilus NCFM',f:'H. pylori'}],
+  alergias:[{n:'B. lactis HN019',f:'Alergias'},{n:'L. rhamnosus HN001',f:'Alergias'},{n:'L. rhamnosus LGG',f:'Alergias'},{n:'L. acidophilus NCFM',f:'Alergias'}],
+  imunidade:[{n:'B. breve Br-03',f:'Imunidade'},{n:'B. lactis B420',f:'Imunidade'},{n:'L. reuteri 1E1',f:'Imunidade'},{n:'L. rhamnosus HN001',f:'Imunidade'},{n:'L. rhamnosus LGG',f:'Imunidade'}],
+  ansiedade:[{n:'B. adolescentis BA02',f:'Ansiedade'},{n:'B. bifidum Bb-06',f:'Ansiedade'},{n:'B. infantis Bi-26',f:'Ansiedade'},{n:'L. casei UBLC-42',f:'Ansiedade'}],
+  acne:[{n:'B. bifidum Bb-06',f:'Acne'},{n:'L. acidophilus NCFM',f:'Acne'},{n:'L. rhamnosus HN001',f:'Acne'},{n:'L. salivarius LS03',f:'Acne'}],
+  obesidade:[{n:'B. lactis B420',f:'Peso'},{n:'L. gasseri LG36',f:'Peso'},{n:'L. plantarum 33152/4/5',f:'Peso'}],
+  colesterol:[{n:'L. plantarum 33152/4/5',f:'Colesterol'},{n:'L. bulgaricus Lb-87',f:'Hipertensão'}],
+  diabetes:[{n:'B. lactis HN019',f:'Diabetes'},{n:'L. rhamnosus HN001',f:'Diabetes'},{n:'B. longum Bl-05',f:'Diabetes'}],
+  fadiga:[{n:'B. infantis Bi-26',f:'Fadiga'},{n:'L. gasseri LG36',f:'Fadiga'}],
+  vagino:[{n:'L. brevis BIO5542',f:'Candidíase'},{n:'L. casei UBCL-42',f:'Candidíase'},{n:'L. gasseri LG36',f:'Candidíase'},{n:'L. rhamnosus LGG',f:'Candidíase'}]
+};
+const seniorX=[{n:'B. bifidum Bb-06',f:'Microbiota madura'},{n:'B. longum Bl-05',f:'Microbiota madura'},{n:'B. infantis Bi-26',f:'Microbiota madura'}];
+const A={age:null,weight:null,dig:[],other:[],intensity:null};
+
+function chkAge(){const v=parseInt(document.getElementById('f-age').value);const ok=!isNaN(v)&&v>=19&&v<=120;document.getElementById('err-age').classList.toggle('on',!isNaN(v)&&v<19);document.getElementById('n1').disabled=!ok;A.age=ok?v:null}
+function chkWgt(){const v=parseFloat(document.getElementById('f-wgt').value);const ok=!isNaN(v)&&v>=30&&v<=300;document.getElementById('err-wgt').classList.toggle('on',!isNaN(v)&&(v<30||v>300));document.getElementById('n2').disabled=!ok;A.weight=ok?v:null}
+function pick(btn){document.querySelectorAll(`.qopt[data-s="${btn.dataset.s}"]`).forEach(b=>b.classList.remove('on'));btn.classList.add('on');if(btn.dataset.s==='5'){A.intensity=btn.dataset.v;document.getElementById('n5').disabled=false}}
+function tog(btn){const s=btn.dataset.s,v=btn.dataset.v;if(v==='nd'||v==='no'){document.querySelectorAll(`.qchk[data-s="${s}"]`).forEach(b=>b.classList.remove('on'));btn.classList.add('on');if(s==='3')A.dig=['none'];else A.other=['none'];return}const nb=document.querySelector(`.qchk[data-s="${s}"][data-v="nd"]`)||document.querySelector(`.qchk[data-s="${s}"][data-v="no"]`);if(nb)nb.classList.remove('on');if(s==='3')A.dig=A.dig.filter(x=>x!=='none');else A.other=A.other.filter(x=>x!=='none');btn.classList.toggle('on');const t=s==='3'?A.dig:A.other,i=t.indexOf(v);if(i===-1)t.push(v);else t.splice(i,1)}
+function startQuiz(){document.getElementById('intro').style.display='none';document.getElementById('qcard').classList.add('show');updProg(1)}
+function go(n){document.querySelectorAll('.qstep').forEach(s=>s.classList.remove('on'));document.getElementById('qs'+n).classList.add('on');updProg(n);window.scrollTo({top:0,behavior:'smooth'})}
+function updProg(step){document.getElementById('pbar').style.width=Math.round(((step-1)/5)*100)+'%';const d=document.getElementById('pdots');d.innerHTML='';for(let i=1;i<=5;i++){const dot=document.createElement('div');dot.className='pdot'+(i<step?' done':i===step?' act':'');d.appendChild(dot)}const l=document.createElement('span');l.className='plbl';l.textContent=step+' / 5';d.appendChild(l)}
+function finalize(){document.querySelectorAll('.qstep').forEach(s=>s.classList.remove('on'));document.getElementById('pbar').style.width='100%';document.getElementById('qload').classList.add('on');const syms=[...A.dig.filter(v=>v!=='none'),...A.other.filter(v=>v!=='none')];const seen=new Set(),strains=[];syms.forEach(sym=>{if(DB[sym])DB[sym].forEach(s=>{if(!seen.has(s.n)){seen.add(s.n);strains.push(s)}})});if(A.age>=50)seniorX.forEach(s=>{if(!seen.has(s.n)){seen.add(s.n);strains.push(s)}});if(strains.length===0)strains.push({n:'L. acidophilus NCFM',f:'Suporte geral'},{n:'B. lactis HN019',f:'Imunidade'},{n:'L. rhamnosus LGG',f:'Saúde intestinal'});const w=A.weight||70;const dm={mild:Math.round(w*.4),moderate:Math.round(w*.7),severe:Math.round(w)};const total=dm[A.intensity]||Math.round(w*.5);sessionStorage.setItem('pb',JSON.stringify({strains,total,age:A.age,weight:A.weight,intensity:A.intensity}));const ids=['ls1','ls2','ls3','ls4'];let i=0;const t=setInterval(()=>{if(i>0){document.getElementById(ids[i-1]).classList.remove('act');document.getElementById(ids[i-1]).classList.add('done')}if(i<ids.length){document.getElementById(ids[i]).classList.add('act');i++}else{clearInterval(t);setTimeout(()=>{window.location.href='resultado.html'},500)}},650)}
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('ld').classList.add('hide');document.body.classList.add('show')},1300)});
+</script>
+</body>
+</html>

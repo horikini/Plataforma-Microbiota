@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ProBiomic · Dúvidas Frequentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#C9A84C;--gold2:#E8D5A3;--gold3:#FFF8E0;--gold4:#8B6914;--ink:#0F0B06;--ink2:#1C1409;--sand:#FAF7F0;--sand2:#F2EDE2;--sand3:#E8E0D0;--text:#1C1409;--text2:#5C4A2A;--text3:#8C7A5A;--serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;--r1:6px;--r2:12px;--r3:18px}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--sand);color:var(--text);-webkit-font-smoothing:antialiased;opacity:0;transition:opacity .4s}
+body.show{opacity:1}
+#ld{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .7s,visibility .7s}
+#ld.hide{opacity:0;visibility:hidden}
+.ld-logo{font-family:var(--serif);font-size:2rem;font-weight:300;letter-spacing:5px;color:var(--gold2);animation:pulse 2s ease-in-out infinite}
+.ld-bar{width:80px;height:1px;background:rgba(201,168,76,.15);overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--gold4),var(--gold2));animation:fill 1.5s ease forwards}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(15,11,6,.94);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,.1)}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:300;letter-spacing:3px;color:var(--gold2);text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-logo span{color:rgba(255,255,255,.3);font-style:italic}
+.nav-pip{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:blink 2.5s ease-in-out infinite;flex-shrink:0}
+.nav-ghost{font-size:11px;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s}
+.nav-ghost:hover{color:var(--gold2)}
+.page{max-width:560px;margin:0 auto;padding:84px 20px 48px}
+.back{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text3);text-decoration:none;margin-bottom:24px;transition:color .2s}
+.back:hover{color:var(--gold4)}
+h1{font-family:var(--serif);font-size:clamp(1.85rem,6vw,2.4rem);font-weight:300;color:var(--text);line-height:1.2;margin-bottom:5px}
+h1 em{font-style:italic;color:var(--gold4)}
+.meta{font-size:11px;color:var(--text3);margin-bottom:24px;font-style:italic}
+.eye{font-size:9px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold4);display:block;margin-bottom:7px}
+.sec{margin-bottom:22px}
+.h2{font-size:14px;font-weight:500;color:var(--text);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.h2::before{content:'';width:12px;height:1px;background:var(--gold);flex-shrink:0}
+p{font-size:13px;font-weight:300;color:var(--text2);line-height:1.85;margin-bottom:8px}
+ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+ul li{font-size:12.5px;color:var(--text2);line-height:1.7;padding-left:14px;position:relative}
+ul li::before{content:'·';position:absolute;left:0;color:var(--gold)}
+hr{height:1px;background:var(--sand3);border:none;margin:18px 0}
+.box{background:var(--sand2);border:1px solid rgba(201,168,76,.18);border-radius:var(--r3);padding:15px;margin-top:16px}
+.box p{font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:0}
+.box a{color:var(--gold4)}
+.warn{background:#FFF8F8;border:1px solid #F0C0C0;border-radius:var(--r2);padding:12px 14px;margin-bottom:18px;font-size:12.5px;color:#8B3333;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gc{background:var(--sand2);border:1px solid rgba(201,168,76,.14);border-radius:var(--r2);padding:12px}
+.gc-t{font-size:12.5px;font-weight:500;color:var(--text);margin-bottom:3px}
+.gc-d{font-size:11.5px;color:var(--text2);line-height:1.55}
+.badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--gold3),#FFF0C8);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:4px 14px;font-size:9.5px;font-weight:600;letter-spacing:1px;color:var(--gold4);margin-bottom:14px}
+footer{background:var(--ink);padding:20px;border-top:1px solid rgba(201,168,76,.07)}
+.footer-logo{font-family:var(--serif);font-size:1.1rem;font-weight:300;letter-spacing:3px;color:var(--gold2);margin-bottom:4px}
+.footer-logo i{color:rgba(255,255,255,.25);font-style:italic}
+.footer-co{font-size:10px;color:rgba(255,255,255,.18);line-height:1.55;margin-bottom:11px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:4px 9px;margin-bottom:11px}
+.footer-nav a{font-size:10.5px;color:rgba(255,255,255,.28);text-decoration:none}
+.footer-nav span{color:rgba(255,255,255,.1);font-size:10px}
+.footer-copy{font-size:9.5px;color:rgba(255,255,255,.12);line-height:1.6}
+</style>
+</head>
+<body>
+<div id="ld"><div class="ld-logo">Pro<span style="color:rgba(255,255,255,.3);font-style:italic">Biomic</span></div><div class="ld-bar"><div class="ld-fill"></div></div></div><nav><a href="index.html" class="nav-logo"><span class="nav-pip"></span>Pro<span>Biomic</span></a><a href="index.html" class="nav-ghost">← Início</a></nav>
+<div class="page">
+
+<a href="index.html" class="back">← Início</a>
+<span class="eye">✦ Central de ajuda</span>
+<h1>Dúvidas <em>Frequentes</em></h1>
+<p style="margin-bottom:20px">Respostas para as perguntas mais comuns sobre probióticos, produtos e nossa plataforma.</p>
+<style>
+.fcat{font-size:8.5px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold4);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.fcat::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.25),transparent)}
+.fi{border:1px solid var(--sand3);border-radius:var(--r3);margin-bottom:7px;overflow:hidden;transition:border-color .2s}
+.fi:hover{border-color:rgba(201,168,76,.22)}
+.fi.open{border-color:rgba(201,168,76,.3)}
+.fq{width:100%;background:#fff;border:none;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-family:var(--sans);text-align:left;transition:background .2s}
+.fi.open .fq{background:var(--sand)}
+.fqt{font-size:13px;font-weight:500;color:var(--text);line-height:1.4;flex:1}
+.farr{width:17px;height:17px;background:var(--sand3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s,background .2s}
+.fi.open .farr{transform:rotate(45deg);background:var(--gold3)}
+.fa{max-height:0;overflow:hidden;transition:max-height .35s ease;background:#fff}
+.fi.open .fa{max-height:260px}
+.fai{padding:10px 15px 13px;font-size:13px;font-weight:300;color:var(--text2);line-height:1.85}
+.fai a{color:var(--gold4)}
+.cta-c{background:var(--sand2);border:1px solid rgba(201,168,76,.16);border-radius:var(--r3);padding:20px;text-align:center;margin-top:22px}
+.cta-c .h3{font-family:var(--serif);font-size:1.2rem;font-weight:300;color:var(--text);margin-bottom:5px}
+.cta-c p{font-size:12.5px;color:var(--text2);margin-bottom:11px}
+.cta-c a{font-size:12px;font-weight:600;color:var(--gold4);text-decoration:none;border-bottom:1px solid rgba(201,168,76,.3);padding-bottom:1px}
+</style>
+
+<div class="fcat">Sobre probióticos</div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">O que são probióticos e para que servem?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">Probióticos são microrganismos vivos que, consumidos em quantidades adequadas, conferem benefícios à saúde. Atuam no equilíbrio da microbiota intestinal, fortalecimento da imunidade, melhora da digestão e muito mais.</div></div></div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">Qual a diferença entre cepa e espécie?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">A espécie é a classificação ampla (ex: Lactobacillus acidophilus), enquanto a cepa é uma variação específica com estudos clínicos próprios (ex: L. acidophilus NCFM). A ProBiomic trabalha apenas com cepas identificadas.</div></div></div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">Posso combinar várias cepas com segurança?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">Sim. Não há relatos consistentes de interações adversas entre cepas probióticas. A combinação tende a ampliar o espectro de benefícios, pois cada cepa age em vias diferentes do organismo.</div></div></div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">Quanto tempo para sentir resultados?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">Entre 1 e 4 semanas de uso contínuo, dependendo do perfil. Sintomas digestivos tendem a melhorar mais rápido. Benefícios imunológicos e metabólicos levam mais tempo. O Guia de Horários acelera significativamente os resultados.</div></div></div>
+
+<div class="fcat">Nossa plataforma</div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">Como funciona o questionário?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">Coletamos dados de idade, peso, sintomas digestivos e outros indicadores. Nosso sistema cruza com a tabela clínica de cepas e seus sintomas-alvo para sugerir a combinação mais adequada ao seu perfil específico.</div></div></div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">Por que é necessário ter pelo menos 19 anos?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">A suplementação para menores de 19 anos exige avaliação pediátrica especializada, pois a microbiota ainda está em desenvolvimento. Para menores, recomendamos consultar um profissional de saúde.</div></div></div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">A sugestão substitui consulta médica?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">Não. As sugestões têm caráter informativo e não substituem avaliação, diagnóstico ou prescrição médica ou nutricional. Consulte sempre um profissional de saúde.</div></div></div>
+
+<div class="fcat">Pedidos e entregas</div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">Qual o prazo de entrega?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">3 a 7 dias úteis para todo o Brasil. Regiões metropolitanas geralmente em 3–4 dias. Frete grátis em todos os planos.</div></div></div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">O guia de horários vem com o produto?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">Sim, sempre. Todos os pedidos incluem o Guia de Horários ProBiomic impresso, com protocolo personalizado de consumo, dicas alimentares e cronograma de 30 dias. O plano Premium inclui o Guia Premium com conteúdo expandido.</div></div></div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">Como funciona a garantia de 30 dias?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">Se não ficar satisfeito em até 30 dias do recebimento, entre em contato pelo <a href="mailto:suporte@probiomic.com.br">suporte@probiomic.com.br</a>. Reembolso integral, sem perguntas, sem burocracia.</div></div></div>
+
+<div class="fcat">Privacidade</div>
+<div class="fi"><button class="fq" onclick="t(this)"><span class="fqt">Meus dados de saúde são protegidos?</span><div class="farr"><svg width="9" height="9" viewBox="0 0 9 9"><path d="M4.5 1V8M1 4.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></button><div class="fa"><div class="fai">Sim. Tratamos seus dados conforme a LGPD. Os dados do questionário são usados exclusivamente para gerar sua sugestão e nunca compartilhados sem autorização. Veja nossa <a href="lgpd.html">política LGPD</a>.</div></div></div>
+
+<div class="cta-c"><div class="h3">Não encontrou sua resposta?</div><p>Nossa equipe responde em até 24 horas.</p><a href="mailto:suporte@probiomic.com.br">suporte@probiomic.com.br</a></div>
+<script>function t(btn){const i=btn.closest('.fi'),o=i.classList.contains('open');document.querySelectorAll('.fi.open').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')}<\/script>
+
+</div>
+<footer><div class="footer-logo">Pro<i>Biomic</i></div><div class="footer-co">ProBiomic é uma empresa do grupo Hokion · CNPJ 20.392.023/0302-23</div><div class="footer-nav"><a href="index.html">Início</a><span>·</span><a href="duvidas.html">Dúvidas</a><span>·</span><a href="privacidade.html">Privacidade</a><span>·</span><a href="termos.html">Termos</a><span>·</span><a href="lgpd.html">LGPD</a></div><div class="footer-copy">© 2026 ProBiomic · Todos os direitos reservados.</div></footer>
+<script>window.addEventListener("load",()=>{setTimeout(()=>{document.getElementById("ld").classList.add("hide");document.body.classList.add("show")},900)});<\/script>
+</body>
+</html>
